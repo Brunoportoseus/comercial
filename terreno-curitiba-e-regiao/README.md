@@ -34,6 +34,11 @@ fina) e serve de destino para o menu e para o 301 do domínio de cada cidade.
 **Menu:** o topo tem um dropdown **"Cidades"** com as 8 cidades da RMC (no mobile, vira uma lista
 agrupada), além de Guia do comprador, Financiamento e Conteúdos.
 
+**Busca (lupa):** botão no cabeçalho de todas as páginas abre uma busca que alcança **todos os
+empreendimentos**, cidades, perfis (`/terrenos/`), ferramentas e conteúdos. O índice é
+`assets/data/busca.json`, gerado por `python3 scripts/busca/gerar-indice.py` — rode ao criar páginas ou
+alterar o `PROD` da home. Detalhes em `docs/busca.md`.
+
 ## Publicar (novo projeto Cloudflare Pages)
 1. **Workers & Pages → Create → Pages → Connect to Git** → repo `Brunoportoseus/comercial`.
 2. **Project name:** `terreno-curitiba-e-regiao` · **Production branch:** `main` ·

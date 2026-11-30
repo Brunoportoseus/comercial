@@ -910,3 +910,50 @@ body{font-size:17.6px;line-height:1.62}   /* Manrope tem altura-x menor que a In
 .share-link__item{display:flex;align-items:center;gap:.6rem;width:100%;padding:.6rem .7rem;border:0;border-radius:8px;background:none;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
 .share-link__item:hover{background:var(--petrol-050);text-decoration:none}
 .share-link__item svg{width:1.2em;height:1.2em;flex:0 0 auto}
+
+/* ---------- Busca (lupa do cabeçalho) ---------- */
+.search-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:42px;height:42px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--petrol);cursor:pointer;transition:border-color .15s,background .15s}
+.search-toggle:hover{border-color:var(--green);background:var(--bg-soft)}
+.search-toggle svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1000px){
+  .search-toggle{margin-left:auto;width:46px;height:46px}
+  .nav-toggle{margin-left:0}
+}
+.search.modal{z-index:180} /* acima do aviso de cookies (170) */
+.search .modal__card{max-width:640px;padding:0;overflow:hidden;margin-top:6vh}
+.search__box{display:flex;align-items:center;gap:.6rem;padding:14px 16px;border-bottom:1px solid var(--line)}
+.search__box svg{width:22px;height:22px;flex:0 0 auto;stroke:var(--green-600);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.search__input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1.08rem;color:var(--ink);padding:.4rem 0}
+.search__input::placeholder{color:var(--muted)}
+.search__x{flex:0 0 auto;background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);font:inherit;font-size:.78rem;
+  font-weight:700;padding:.35rem .6rem;cursor:pointer}
+.search__x:hover{color:var(--petrol);border-color:var(--green)}
+.search__x--touch{display:none}
+@media (hover:none),(max-width:600px){.search__x--key{display:none}.search__x--touch{display:inline}}
+.search__body{max-height:min(62vh,560px);overflow-y:auto;padding:10px}
+.search__hint{margin:0;padding:6px 8px 4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.search__chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:4px 8px 10px}
+.search__chips .chip{font-size:.85rem;padding:.4rem .85rem;cursor:pointer}
+.search__list{display:grid;gap:.4rem;margin:0;padding:0;list-style:none}
+.search__item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;align-items:start;padding:.65rem 2.2rem .65rem .8rem;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;color:var(--ink);text-decoration:none}
+.search__item:hover,.search__item.is-active{border-color:var(--green);background:var(--bg-soft);text-decoration:none}
+.search__kind{grid-row:1 / span 2;align-self:center;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--green-600);background:#e8f3ec;border-radius:999px;padding:.2rem .55rem;white-space:nowrap}
+.search__kind--emp{color:#7a5a12;background:#fff3d6}
+.search__name{font-family:var(--font-head);font-weight:800;color:var(--petrol);line-height:1.25}
+.search__name mark{background:#fff3d6;color:inherit;border-radius:3px;padding:0 .08em}
+.search__meta{font-size:.82rem;color:var(--muted);line-height:1.35}
+.search__go{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--green-600)}
+.search__empty{padding:14px 10px 8px;text-align:center}
+.search__empty p{margin:0 0 .9rem;color:var(--muted)}
+.search__empty .btn{margin:.25rem}
+.search__count{margin:0;padding:4px 8px 8px;font-size:.82rem;color:var(--muted)}
+@media (max-width:600px){
+  .search.modal{padding:0}
+  .search .modal__card{margin-top:0;border-radius:0 0 var(--radius-lg) var(--radius-lg);min-height:100vh;min-height:100dvh}
+  .search__body{max-height:none}
+  .search__item{grid-template-columns:1fr}
+  .search__kind{grid-row:auto;justify-self:start}
+}

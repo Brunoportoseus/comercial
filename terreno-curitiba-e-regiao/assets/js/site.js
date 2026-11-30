@@ -755,4 +755,224 @@
       interesse.parentNode.insertBefore(slot, interesse);
     }
   })();
+  /* ---------------- Busca do site (lupa do cabeçalho) ----------------
+     Alcança TODOS os imóveis (empreendimentos), cidades, perfis (/terrenos/), ferramentas e conteúdos.
+     Índice: /assets/data/busca.json, gerado por scripts/busca/gerar-indice.py a partir do PROD da home
+     e das páginas do site — rode o script ao criar páginas. Carregado só quando a lupa é usada.
+     Entende acento/maiúscula, apelidos de cidade (sjp, tamandaré), metragem ("140 m²") e orçamento
+     ("até 200 mil" filtra pelo preço "a partir de"). Eventos: search_open · search_query · search_result_click. */
+  (function siteSearch() {
+    var btn = $(".search-toggle");
+    if (!btn) return;
+    var INDEX = null, loading = null, box, input, body, active = -1, lastTerm = "", qTimer;
+    var SUG = [
+      ["Almirante Tamandaré", "almirante tamandaré"], ["São José dos Pinhais", "são josé dos pinhais"], ["Curitiba", "curitiba"],
+      ["Até R$ 200 mil", "até 200 mil"], ["Entrada até R$ 10 mil", "entrada até 10 mil"], ["Financiamento direto", "financiamento direto"],
+      ["140 m²", "140 m²"], ["Alto padrão", "alto padrão"]
+    ];
+    var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>';
+
+    function norm(s) {
+      s = String(s || "").toLowerCase();
+      try { s = s.normalize("NFD").replace(/[̀-ͯ]/g, ""); } catch (e) {}
+      return s.replace(/m²/g, "m2").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var STOP = { de: 1, do: 1, da: 1, dos: 1, das: 1, em: 1, no: 1, na: 1, nos: 1, nas: 1, o: 1, a: 1, os: 1, as: 1, e: 1, um: 1, uma: 1, com: 1, para: 1, por: 1, r: 1, rs: 1 };
+    var SYN = { lote: "terreno", lotes: "terreno", terrenos: "terreno", loteamento: "loteamento", condominios: "condominio", imovel: "terreno", imoveis: "terreno", tamandare: "tamandare", sjp: "sao jose pinhais", cwb: "curitiba" };
+
+    function parse(q) {
+      var n = norm(q), budget = 0, m2 = 0;
+      // orçamento: "200 mil", "ate 200mil", "200.000" (depois do norm vira "200 000" → junta)
+      var mb = n.match(/(\d{2,3})\s*mil\b/) || n.match(/\b(\d{3})\s?000\b/);
+      if (mb) { budget = parseInt(mb[1], 10) * 1000; n = n.replace(mb[0], " "); }
+      var mm = n.match(/(\d{2,4})\s*m2\b/) || n.match(/(\d{2,4})\s*(metros|mts|m)\b/);
+      if (mm) { m2 = mm[1]; n = n.replace(mm[0], " "); }
+      var entrada = /\bentrada\b/.test(n), parcela = /\b(parcela|parcelas|mes|mensal|mensais)\b/.test(n);
+      if (!budget) { var mk = n.match(/\b(\d)\s*mil\b/); if (mk && parcela) { budget = parseInt(mk[1], 10) * 1000; n = n.replace(mk[0], " "); } }
+      if (!budget) { var mp = n.match(/\b(\d{4})\b/); if (mp && (parcela || entrada)) { budget = parseInt(mp[1], 10); n = n.replace(mp[0], " "); } }
+      var toks = n.split(" ").filter(function (t) { return t && !STOP[t] && !(budget && /^(entrada|parcela|parcelas|mes|mensal|mensais)$/.test(t)); }).map(function (t) { return SYN[t] || t; });
+      toks = toks.join(" ").split(" ").filter(Boolean);
+      return { toks: toks, budget: budget, m2: m2, entrada: entrada, parcela: parcela, raw: norm(q) };
+    }
+
+    function score(item, p) {
+      var hay = item.s || "", title = norm(item.t), sc = 0;
+      for (var i = 0; i < p.toks.length; i++) {
+        var t = p.toks[i];
+        if (t === "terreno" || t === "ate" || t === "preco" || t === "valor") continue; // genéricos não decidem
+        var re = new RegExp("(^| )" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        if (re.test(title)) sc += 4;
+        else if (re.test(hay)) sc += 2;
+        else if (/s$/.test(t) && t.length >= 4 && new RegExp("(^| )" + t.slice(0, -1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(hay)) sc += 1; // plural → singular
+        else return 0; // todas as palavras precisam bater
+      }
+      if (p.budget) {
+        if (item.k !== "Empreendimento" && !/\bmil\b/.test(hay)) return 0;
+        if (item.k === "Empreendimento") {
+          // "entrada 10 mil" compara a entrada; "parcela 2 mil" a parcela; senão o preço "a partir de"
+          var v = p.entrada ? item.e : p.parcela ? item.m : item.p;
+          if (!v || v > p.budget) return 0; sc += 3;
+        }
+      }
+      if (p.m2) {
+        if (item.k === "Empreendimento" || item.k === "Perfil") { if (hay.indexOf(p.m2 + " m2") < 0 && hay.indexOf(p.m2 + ",") < 0) return 0; sc += 3; }
+        else return 0;
+      }
+      if (p.entrada && item.k === "Empreendimento" && /sob consulta/.test(hay) && !/entrada r/.test(hay)) sc -= 1;
+      if (item.k === "Empreendimento") sc += 1.5; else if (item.k === "Cidade") sc += 1; else if (item.k === "Perfil") sc += .5;
+      // nome da cidade digitado: a página da cidade vem antes dos imóveis e artigos
+      if (item.k === "Cidade" && !p.budget && !p.m2 && p.toks.length && p.toks.every(function (t) { return norm(item.c).indexOf(t) > -1; })) sc += 5;
+      return sc;
+    }
+
+    function search(q) {
+      var p = parse(q);
+      if (!p.toks.length && !p.budget && !p.m2) return { list: [], p: p };
+      var out = [];
+      INDEX.forEach(function (it) { var s = score(it, p); if (s > 0) out.push({ it: it, s: s }); });
+      out.sort(function (a, b) { return b.s - a.s || (a.it.p || 9e9) - (b.it.p || 9e9) || a.it.t.localeCompare(b.it.t); });
+      return { list: out.slice(0, 20).map(function (x) { return x.it; }), p: p };
+    }
+
+    function hl(text, toks) {
+      var out = esc(text);
+      toks.forEach(function (t) {
+        if (t.length < 2) return;
+        try {
+          var re = new RegExp("(^|[^\\p{L}\\p{N}])(" + t.split("").map(function (c) {
+            var acc = { a: "[aáàâã]", e: "[eéê]", i: "[ií]", o: "[oóôõ]", u: "[uú]", c: "[cç]" }[c]; return acc || c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          }).join("") + ")", "giu");
+          out = out.replace(re, "$1<mark>$2</mark>");
+        } catch (e) {}
+      });
+      return out;
+    }
+
+    function build() {
+      box = document.createElement("div");
+      box.className = "modal search"; box.id = "siteSearch"; box.hidden = true;
+      box.innerHTML =
+        '<div class="modal__backdrop" data-close-search></div>' +
+        '<div class="modal__card" role="dialog" aria-modal="true" aria-label="Buscar no site">' +
+          '<form class="search__box" role="search" autocomplete="off">' + ICON +
+            '<input class="search__input" type="search" name="q" placeholder="Buscar empreendimento, cidade, bairro, metragem ou valor…" aria-label="Buscar no site" aria-controls="searchList" aria-autocomplete="list" enterkeyhint="search">' +
+            '<button type="button" class="search__x" data-close-search aria-label="Fechar busca"><span class="search__x--key">Esc</span><span class="search__x--touch">Fechar</span></button>' +
+          '</form>' +
+          '<div class="search__body" id="searchBody"></div>' +
+        '</div>';
+      document.body.appendChild(box);
+      input = $(".search__input", box); body = $("#searchBody", box);
+      $$("[data-close-search]", box).forEach(function (b) { b.addEventListener("click", close); });
+      $("form", box).addEventListener("submit", function (e) {
+        e.preventDefault();
+        var links = $$(".search__item", body), go = links[active] || links[0];
+        if (go) go.click();
+      });
+      input.addEventListener("input", function () { render(input.value); });
+      input.addEventListener("keydown", function (e) {
+        var links = $$(".search__item", body);
+        if (!links.length) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          active = (active + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+          links.forEach(function (a, i) { a.classList.toggle("is-active", i === active); });
+          links[active].scrollIntoView({ block: "nearest" });
+        }
+      });
+      body.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest(".search__item");
+        if (a) {
+          window.trackEvent("search_result_click", { search_term: lastTerm.slice(0, 80), link_url: a.getAttribute("href"), result_type: a.getAttribute("data-kind") });
+          return;
+        }
+        var chip = e.target.closest && e.target.closest(".search__chips .chip");
+        if (chip) { input.value = chip.getAttribute("data-q"); render(input.value); input.focus(); return; }
+        var lead = e.target.closest && e.target.closest("[data-search-lead]");
+        if (lead) { close(); openModal("", lead); }
+      });
+    }
+
+    function home() {
+      var emps = INDEX.filter(function (i) { return i.k === "Empreendimento"; }).length;
+      body.innerHTML =
+        '<p class="search__hint">Buscas frequentes</p>' +
+        '<div class="search__chips">' + SUG.map(function (s) { return '<button type="button" class="chip" data-q="' + esc(s[1]) + '">' + esc(s[0]) + '</button>'; }).join("") + '</div>' +
+        '<p class="search__count">' + emps + ' empreendimentos em 9 cidades da região de Curitiba, mais perfis, guias e ferramentas. Digite para filtrar.</p>';
+      active = -1;
+    }
+
+    function render(q) {
+      if (!INDEX) return;
+      lastTerm = q;
+      if (!norm(q)) { home(); return; }
+      var r = search(q), list = r.list;
+      active = -1;
+      if (!list.length) {
+        var wa = waLink("Olá! Vim pelo portal e procurei por \"" + q.replace(/\s+/g, " ").trim().slice(0, 60) + "\", mas não encontrei. Pode me indicar opções?");
+        body.innerHTML =
+          '<div class="search__empty"><p>Nenhum resultado para <b>' + esc(q) + '</b>. Tente o nome do empreendimento, a cidade, o bairro ou um valor (ex.: "até 200 mil").</p>' +
+          '<p>Temos também opções <b>sob consulta</b>: conte o que procura e o corretor traz as melhores opções.</p>' +
+          '<button type="button" class="btn btn--primary btn--sm" data-search-lead>Receber opções</button>' +
+          '<a class="btn btn--wa btn--sm" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a></div>';
+      } else {
+        var emps = list.filter(function (i) { return i.k === "Empreendimento"; }).length;
+        body.innerHTML =
+          '<p class="search__count">' + list.length + (list.length === 1 ? ' resultado' : ' resultados') + (emps ? ' · ' + emps + (emps === 1 ? ' empreendimento' : ' empreendimentos') : '') + '</p>' +
+          '<ul class="search__list" id="searchList" role="listbox">' + list.map(function (it) {
+            return '<li role="option"><a class="search__item" href="' + esc(it.u) + '" data-kind="' + esc(it.k) + '">' +
+              '<span class="search__kind' + (it.k === "Empreendimento" ? ' search__kind--emp' : '') + '">' + esc(it.k) + '</span>' +
+              '<span class="search__name">' + hl(it.t, r.p.toks) + (it.c && it.k !== "Cidade" ? ' <small>· ' + esc(it.c) + '</small>' : '') + '</span>' +
+              (it.d ? '<span class="search__meta">' + hl(it.d, r.p.toks) + '</span>' : '') +
+              '<span class="search__go" aria-hidden="true">→</span></a></li>';
+          }).join("") + '</ul>';
+      }
+      clearTimeout(qTimer);
+      qTimer = setTimeout(function () { window.trackEvent("search_query", { search_term: q.slice(0, 80), result_count: list.length }); }, 900);
+    }
+
+    function load() {
+      if (INDEX) return Promise.resolve(INDEX);
+      if (loading) return loading;
+      loading = fetch("/assets/data/busca.json", { credentials: "same-origin" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { INDEX = d; return d; })
+        .catch(function () { loading = null; INDEX = fallbackIndex(); return INDEX; });
+      return loading;
+    }
+    // Sem rede ou JSON ausente: ainda busca nos links do menu e nos cards da página
+    function fallbackIndex() {
+      var seen = {}, out = [];
+      $$(".mobile-menu a[href^='/'], .post--emp[href^='/'], .budget__item[href^='/']").forEach(function (a) {
+        var u = a.getAttribute("href"), t = (($("h3", a) || a).textContent || "").replace(/\s+/g, " ").trim();
+        if (!t || seen[u]) return; seen[u] = 1;
+        out.push({ k: a.classList.contains("post--emp") ? "Empreendimento" : "Página", t: t, u: u, c: "", d: "", s: norm(t + " " + (a.textContent || "")) });
+      });
+      return out;
+    }
+
+    function open() {
+      if (!box) build();
+      box.hidden = false; document.body.classList.add("menu-open");
+      body.innerHTML = '<p class="search__count">Carregando…</p>';
+      load().then(function () { render(input.value); });
+      setTimeout(function () { input.focus(); }, 30);
+      if (menu && menu.classList.contains("is-open") && typeof setMenu === "function") setMenu(false);
+      window.trackEvent("search_open", {});
+    }
+    function close() { if (!box || box.hidden) return; box.hidden = true; document.body.classList.remove("menu-open"); btn.focus(); }
+
+    btn.addEventListener("click", open);
+    btn.addEventListener("mouseenter", load, { once: true });
+    btn.addEventListener("focus", load, { once: true });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box && !box.hidden) { close(); return; }
+      // atalho "/" ou Ctrl/Cmd+K fora de campos de texto
+      var tag = (e.target && e.target.tagName) || "";
+      if ((e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(tag)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); open(); }
+    });
+    // ?q= na URL (ex.: link compartilhado ou busca do 404) abre a busca já preenchida
+    var mq = location.search.match(/[?&]q=([^&]+)/);
+    if (mq) { open(); try { input.value = decodeURIComponent(mq[1].replace(/\+/g, " ")); } catch (e) {} }
+  })();
 })();
