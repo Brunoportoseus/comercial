@@ -79,7 +79,8 @@ h2,h3{margin:0;line-height:1.15}
 .card{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:box-shadow .2s,border-color .2s;position:relative}
 .card:hover{border-color:#cdd8d1;box-shadow:0 10px 24px rgba(0,0,0,.08)}
 .pic{aspect-ratio:1;background:var(--soft);border-radius:6px;display:grid;place-items:center;margin-bottom:6px}
-.pic svg{width:52%;height:52%}
+.pic{overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.card:hover .pic img{transform:scale(1.04)}
+.cats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}.cats3 img{width:100%;height:auto;display:block;border-radius:8px}
 .badge{position:absolute;top:22px;left:22px;background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase}
 .brand{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
 .name{font-weight:600;font-size:14px;line-height:1.35;min-height:2.7em}
@@ -130,7 +131,7 @@ footer p{margin:0 0 7px}
 .mbar{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:1080px){.menu .wrap{overflow-x:auto;justify-content:flex-start}.sub{display:none!important}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr 1fr}.acc{display:none}}
-@media(max-width:760px){.head .wrap{flex-wrap:wrap;gap:14px}.logo img{height:48px}.sbox{order:3;flex-basis:100%}.topbar div:last-child{display:none}.car img{aspect-ratio:8/9}.cbtn{display:none}.ben{grid-template-columns:1fr 1fr}.ben div:nth-child(3){border-left:0}.ben div:nth-child(n+3){border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quote{grid-template-columns:1fr;padding:22px}.fgrid{grid-template-columns:1fr 1fr}.wa{display:none}
+@media(max-width:760px){.cats3{grid-template-columns:1fr}.head .wrap{flex-wrap:wrap;gap:14px}.logo img{height:48px}.sbox{order:3;flex-basis:100%}.topbar div:last-child{display:none}.car img{aspect-ratio:8/9}.cbtn{display:none}.ben{grid-template-columns:1fr 1fr}.ben div:nth-child(3){border-left:0}.ben div:nth-child(n+3){border-top:1px solid var(--line)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quote{grid-template-columns:1fr;padding:22px}.fgrid{grid-template-columns:1fr 1fr}.wa{display:none}
 .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 .mbar a,.mbar button{border:0;background:none;min-height:56px;font-size:12px;font-weight:700;color:var(--g2);display:grid;place-items:center}
 body{padding-bottom:60px}}
@@ -159,10 +160,9 @@ body{padding-bottom:60px}}
 
 <section class="hero">
   <div class="car" id="car" tabindex="0" aria-label="Banners">
-    <a href="https://www.cirupar.com.br/aparelhos-de-pressao/"><picture><source media="(max-width:760px)" srcset="banners/mobile-pressao.jpg"><img src="banners/banner-pressao.jpg" alt="Aparelhos de pressão: pressão sob controle, em casa ou no consultório"></picture></a>
-    <a href="https://www.cirupar.com.br/equipamentos-medicos/termometros/"><picture><source media="(max-width:760px)" srcset="banners/mobile-termometro.jpg"><img src="banners/banner-termometro.jpg" alt="Termômetros e oxímetros" loading="lazy"></picture></a>
-    <a href="https://www.cirupar.com.br/diabetes/"><picture><source media="(max-width:760px)" srcset="banners/mobile-diabetes.jpg"><img src="banners/banner-diabetes.jpg" alt="Diabetes: medidores de glicose, tiras e acessórios" loading="lazy"></picture></a>
-    <a href="https://www.cirupar.com.br/saude-em-casa-home-care/"><picture><source media="(max-width:760px)" srcset="banners/mobile-homecare.jpg"><img src="banners/banner-homecare.jpg" alt="Home care: saúde em casa com conforto e segurança" loading="lazy"></picture></a>
+    <a href="https://www.cirupar.com.br/aparelhos-de-pressao/"><picture><source media="(max-width:760px)" srcset="banners/mobile-pressao.jpg"><img src="banners/banner-pressao.jpg" alt="Medidor de pressão digital: acompanhe sua pressão arterial no dia a dia"></picture></a>
+    <a href="https://www.cirupar.com.br/oximetros/"><picture><source media="(max-width:760px)" srcset="banners/mobile-oximetro.jpg"><img src="banners/banner-oximetro.jpg" alt="Oxímetro de dedo: confira a saturação de oxigênio e o pulso" loading="lazy"></picture></a>
+    <a href="https://www.cirupar.com.br/equipamentos-medicos/termometros/"><picture><source media="(max-width:760px)" srcset="banners/mobile-termometro.jpg"><img src="banners/banner-termometro.jpg" alt="Termômetro digital: meça a temperatura com leitura no visor" loading="lazy"></picture></a>
   </div>
   <button class="cbtn" id="pv" aria-label="Banner anterior">‹</button><button class="cbtn" id="nx" aria-label="Próximo banner">›</button>
   <div class="dots" id="dots"></div>
@@ -193,7 +193,7 @@ body{padding-bottom:60px}}
       <div class="out" id="qo"></div>
     </form>
   </section>
-  <p style="font-size:12px;color:var(--mut);margin-top:14px">Produtos e preços tirados da loja atual em 02/12/2026, usados como exemplo de vitrine.</p>
+  <p style="font-size:12px;color:var(--mut);margin-top:14px">Fotos de produto de demonstração; preços ilustrativos, a substituir pelos da loja.</p>
 </div>
 
 <section class="news"><div class="wrap">
@@ -232,11 +232,12 @@ const menu=[['Equipamentos médicos','equipamentos-medicos/',['Aparelho de Press
 ['Home care','saude-em-casa-home-care/',['Oxigenoterapia','Acessibilidade','Meias de compressão','Diabetes']],
 ['Avaliação física','avaliacao-fisica/',null],['Resgate e salvamento','resgate-e-salvamento/',null],['Assistência técnica','contato/',null]];
 document.getElementById('nav').innerHTML=menu.map(m=>`<div class="it"><a href="${S}${m[1]}">${m[0]}</a>${m[2]?`<div class="sub${m[2].length>8?' wide':''}">${m[2].map(s=>`<a href="${S}${m[1]}">${s}</a>`).join('')}</div>`:''}</div>`).join('');
-const P=[['Gaslive','Oxímetro portátil SP20 GS-Plus Pro',1218.60,'eq'],['Welmy','Balança antropométrica eletrônica W200A/50',2149.10,'eq'],['Missouri','Aparelho de pressão adulto nylon metal',168.05,'eq'],['Nevoni','Nebulizador Inalex Mini',110.35,'eq'],['Cescorf','Adipômetro clínico tradicional',542.95,'av'],['Bioland','Medidor de glicose G-425-3',29.90,'mc'],['BD','Seringa Plastipak · kit com 20 unidades',11.40,'mc'],['Polymed','Cateter intravenoso 22G',1.30,'mc']];
-const pic='<svg viewBox="0 0 60 60"><rect x="12" y="8" width="36" height="44" rx="10" fill="#fff" stroke="#c7d8cd" stroke-width="2"/><rect x="18" y="16" width="24" height="16" rx="4" fill="#2f553f"/><circle cx="30" cy="42" r="4" fill="#d91a1a"/></svg>';
-const card=(p,i,badge)=>`<div class="card">${badge?'<span class="badge">Mais vendido</span>':''}<div class="pic">${pic}</div><span class="brand">${p[0]}</span><a class="name" href="#">${p[1]}</a><span class="price">${brl(p[2])}</span><span class="inst">${p[2]>=60?'até 2x de '+brl(Math.ceil(p[2]*50)/100)+' sem juros':'pagamento à vista'}</span><span class="pix">ou ${brl(p[2])} via Pix</span><div class="buy"><button class="btn g" data-a="${i}">Comprar</button></div></div>`;
-const shelves=[['Mais vendidos','produtos/',[0,2,5,6],true],['Equipamentos médicos','equipamentos-medicos/',[0,1,2,3]],['Material de consumo','material-de-consumo/',[6,7,5,2]],['Avaliação física e diabetes','avaliacao-fisica/',[4,1,5,0]]];
-document.getElementById('vitrines').innerHTML=shelves.map(s=>`<section class="sec"><div class="stitle"><h2>${s[0]}</h2><a href="${S}${s[1]}">Ver todos →</a></div><div class="grid">${s[2].map(i=>card(P[i],i,s[3]&&i<3)).join('')}</div></section>`).join('');
+const P=[['Medição','Medidor de pressão digital de braço',189.90,'foto-medidor-de-pressao'],['Medição','Oxímetro de dedo',89.90,'foto-oximetro'],['Medição','Termômetro digital',19.90,'foto-termometro']];
+const pic0='<svg viewBox="0 0 60 60"><rect x="12" y="8" width="36" height="44" rx="10" fill="#fff" stroke="#c7d8cd" stroke-width="2"/><rect x="18" y="16" width="24" height="16" rx="4" fill="#2f553f"/><circle cx="30" cy="42" r="4" fill="#d91a1a"/></svg>';
+const card=(p,i,badge)=>`<div class="card">${badge?'<span class="badge">Mais vendido</span>':''}<a class="pic" href="#"><img src="produtos/${p[3]}.jpg" alt="${p[1]}" loading="lazy"></a><span class="brand">${p[0]}</span><a class="name" href="#">${p[1]}</a><span class="price">${brl(p[2])}</span><span class="inst">${p[2]>=60?'até 2x de '+brl(Math.ceil(p[2]*50)/100)+' sem juros':'pagamento à vista'}</span><span class="pix">ou ${brl(p[2])} via Pix</span><div class="buy"><button class="btn g" data-a="${i}">Comprar</button></div></div>`;
+const shelves=[['Mais vendidos','produtos/',[0,1,2,0],true],['Equipamentos médicos','equipamentos-medicos/',[1,2,0,1]],['Saúde em casa','saude-em-casa-home-care/',[2,0,1,2]],['Oxímetros e termômetros','oximetros/',[1,2,1,2]]];
+const catb=`<section class="cats3">${[['pressao','aparelhos-de-pressao/','Medidor de pressão digital'],['oximetro','oximetros/','Oxímetro de dedo'],['termometro','equipamentos-medicos/termometros/','Termômetro digital']].map(c=>`<a href="${S}${c[1]}"><img src="banners/categoria-${c[0]}.jpg" alt="${c[2]}" loading="lazy"></a>`).join('')}</section>`;
+document.getElementById('vitrines').innerHTML=shelves.map((s,k)=>(k==1?catb:'')+`<section class="sec"><div class="stitle"><h2>${s[0]}</h2><a href="${S}${s[1]}">Ver todos →</a></div><div class="grid">${s[2].map((i,j)=>card(P[i],i,s[3]&&j<2)).join('')}</div></section>`).join('');
 const cart={};const dr=document.getElementById('dr'),to=document.getElementById('to');
 const toast=m=>{to.textContent=m;to.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>to.classList.remove('on'),1800)};
 const drawCart=()=>{const ks=Object.keys(cart);let sub=0,n=0;document.getElementById('its').innerHTML=ks.length?ks.map(k=>{const p=P[k],q=cart[k];sub+=p[2]*q;n+=q;return `<div class="ci"><span>${q}× ${p[1]}</span><b>${brl(p[2]*q)}</b></div>`}).join(''):'<p style="color:var(--mut)">Seu carrinho está vazio.</p>';

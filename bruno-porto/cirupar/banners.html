@@ -30,7 +30,7 @@ figcaption a{color:#cfd6ff;font-weight:600}
 <div class="wrap">
   <div class="top"><span>Bruno Porto · Proposta Cirupar</span><a href="https://soubrunoporto.com.br/cirupar/">← Voltar à proposta</a></div>
   <h1>Banners da nova Home da Cirupar</h1>
-  <p>Quatro banners principais, em versão para computador e para celular, e dois banners de categoria. Todos ilustrados com produtos da loja e prontos para subir na Nuvemshop.</p>
+  <p>Três banners principais, em versão para computador e para celular, e três banners de categoria, com foto de produto. Prontos para subir na Nuvemshop.</p>
   <a class="btn" href="banners/banners-cirupar.zip">Baixar todos (ZIP)</a><a class="btn g" href="https://soubrunoporto.com.br/cirupar/home.html">Ver aplicados na Home</a>
   <h2>Banners principais · computador (1920×640)</h2>
   <div class="grid" id="d"></div>
@@ -41,12 +41,11 @@ figcaption a{color:#cfd6ff;font-weight:600}
 </div>
 <script>
 {
-const B=[['pressao','Aparelhos de pressão'],['termometro','Termômetros e oxímetros'],['diabetes','Diabetes'],['homecare','Home care']];
-const C=[['mini-consumo','Material de consumo'],['mini-luvas','Luvas e descartáveis']];
+const B=[['pressao','Medidor de pressão digital'],['oximetro','Oxímetro de dedo'],['termometro','Termômetro digital']];
 const fig=(f,t)=>`<figure><img src="banners/${f}.jpg" alt="${t}" loading="lazy"><figcaption><span>${t}</span><a href="banners/${f}.jpg">Abrir imagem</a></figcaption></figure>`;
-document.getElementById('d').innerHTML=B.map(b=>fig('banner-'+b[0],b[1])).join('');
-document.getElementById('m').innerHTML=B.map(b=>fig('mobile-'+b[0],b[1])).join('');
-document.getElementById('c').innerHTML=C.map(c=>fig(c[0],c[1])).join('');
+document.getElementById('d').innerHTML=B.map(x=>fig('banner-'+x[0],x[1])).join('');
+document.getElementById('m').innerHTML=B.map(x=>fig('mobile-'+x[0],x[1])).join('');
+document.getElementById('c').innerHTML=B.map(x=>fig('categoria-'+x[0],x[1])).join('');
 }
 </script>
 </body>
