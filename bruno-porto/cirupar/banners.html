@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banners Cirupar — Bruno Porto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--card:#141822;--ink:#f5f7fb;--muted:#9aa1b3;--line:rgba(255,255,255,.09);--grad:linear-gradient(135deg,#3da5ff 0%,#7c5cff 60%,#a06bff 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+h1,h2{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4vw,44px);margin:8px 0 12px}
+h2{font-size:22px;margin:40px 0 16px}
+p{color:var(--muted);margin:0 0 12px;max-width:680px}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--grad);color:#fff;margin:8px 8px 0 0}
+.btn.g{background:none;border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure img{width:100%;height:auto;display:block}
+figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+figcaption a{color:#cfd6ff;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Bruno Porto · Proposta Cirupar</span><a href="https://soubrunoporto.com.br/cirupar/">← Voltar à proposta</a></div>
+  <h1>Banners da nova Home da Cirupar</h1>
+  <p>Quatro banners principais, em versão para computador e para celular, e dois banners de categoria. Todos ilustrados com produtos da loja e prontos para subir na Nuvemshop.</p>
+  <a class="btn" href="banners/banners-cirupar.zip">Baixar todos (ZIP)</a><a class="btn g" href="https://soubrunoporto.com.br/cirupar/home.html">Ver aplicados na Home</a>
+  <h2>Banners principais · computador (1920×640)</h2>
+  <div class="grid" id="d"></div>
+  <h2>Banners principais · celular (800×900)</h2>
+  <div class="grid g2" id="m"></div>
+  <h2>Banners de categoria (960×400)</h2>
+  <div class="grid g2" id="c"></div>
+</div>
+<script>
+{
+const B=[['pressao','Aparelhos de pressão'],['termometro','Termômetros e oxímetros'],['diabetes','Diabetes'],['homecare','Home care']];
+const C=[['mini-consumo','Material de consumo'],['mini-luvas','Luvas e descartáveis']];
+const fig=(f,t)=>`<figure><img src="banners/${f}.jpg" alt="${t}" loading="lazy"><figcaption><span>${t}</span><a href="banners/${f}.jpg">Abrir imagem</a></figcaption></figure>`;
+document.getElementById('d').innerHTML=B.map(b=>fig('banner-'+b[0],b[1])).join('');
+document.getElementById('m').innerHTML=B.map(b=>fig('mobile-'+b[0],b[1])).join('');
+document.getElementById('c').innerHTML=C.map(c=>fig(c[0],c[1])).join('');
+}
+</script>
+</body>
+</html>
