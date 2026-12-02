@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirupar — nova Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de produtos para saúde, 37 anos, clínica e confiável; conversão sem gritaria promocional.
+   IDEA: o balcão da loja física de Pinhais na tela: busca no centro, prateleiras por necessidade, orçamento no balcão.
+   PICTURE: banner com composição de produtos reais da loja (aparelho de pressão, oxímetro, caixa de curativos) nas cores da marca.
+   COLOUR and TYPE: verde Cirupar #2f553f dominante, branco, vermelho do logotipo só para ação; Sora títulos, Inter texto.
+   LAYOUT: benefícios, cabeçalho com busca e carrinho, mega menu, banner, compra por perfil, categorias, vitrine com abas, kits B2B, orçamento, frete, confiança, dúvidas, rodapé, barra móvel. */
+:root{color-scheme:light;--g:#2f553f;--g2:#173d29;--g3:#e9f1ec;--red:#d91a1a;--ink:#16261d;--mut:#5c6e63;--line:#e1e8e3;--soft:#f5f8f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.demo{background:#0b0d12;color:#cfd6ff;font-size:13px;padding:8px 0}
+.demo .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.demo a{color:#fff;text-decoration:underline}
+.demo label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.strip{background:var(--g2);color:#e3efe7;font-size:14px}
+.strip .wrap{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.strip b{color:#fff}
+.head{position:sticky;top:0;background:#fff;z-index:20;box-shadow:0 1px 0 var(--line)}
+.hrow{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px}
+.logo img{height:58px;width:auto;display:block}
+.sbox{flex:1;max-width:640px;position:relative}
+.search{display:flex;border:2px solid var(--g);border-radius:12px;overflow:hidden;background:#fff}
+.search input{flex:1;border:0;padding:0 14px;font:16px Inter;min-height:48px;outline:0}
+.search button{border:0;background:var(--g);color:#fff;padding:0 20px;font-weight:600}
+.sug{position:absolute;left:0;right:0;top:54px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.12);display:none;overflow:hidden}
+.sug.on{display:block}
+.sug a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:15px;border-bottom:1px solid var(--line)}
+.sug a:hover{background:var(--soft)}
+.sug small{color:var(--mut);white-space:nowrap}
+.acts{display:flex;gap:16px;align-items:center;white-space:nowrap}
+.tel{font-size:13px;color:var(--mut);line-height:1.3}
+.tel b{display:block;color:var(--ink);font-size:15px}
+.cartb{display:flex;gap:8px;align-items:center;border:0;background:var(--g3);color:var(--g2);border-radius:12px;padding:0 14px;min-height:48px;font-weight:700}
+.cnt{background:var(--red);color:#fff;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.nav{display:flex;gap:0;flex-wrap:nowrap;justify-content:space-between;font-size:13.5px;font-weight:600;position:relative}
+.nav>div{flex:none}
+.nav>div>a{display:block;padding:9px 8px;border-radius:8px;white-space:nowrap}
+.nav>div:hover>a,.nav>div:focus-within>a{background:var(--g3);color:var(--g2)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 24px 40px rgba(0,0,0,.1);padding:20px 24px;display:none;columns:4 180px;font-weight:500}
+.mega a{display:block;padding:5px 0;color:var(--mut);break-inside:avoid}
+.mega a:hover{color:var(--g)}
+.nav>div:hover .mega,.nav>div:focus-within .mega{display:block}
+.hero{background:linear-gradient(115deg,var(--g3) 0%,#fff 72%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(32px,4.2vw,50px);color:var(--g2)}
+.hero p{font-size:18px;color:var(--mut);max-width:540px;margin:16px 0 22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--g2)}
+.chips a:hover{border-color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;border:0}
+.btn.r{background:var(--red);color:#fff}
+.btn.g{background:var(--g);color:#fff}
+.btn.o{border:2px solid var(--g);color:var(--g);background:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9ccfaf;outline-offset:2px}
+.bgroup{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;aspect-ratio:5/4;max-height:420px;width:100%}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.ben{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;margin-top:-20px;background:#fff;position:relative}
+.ben div{padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.ben div+div{border-left:1px solid var(--line)}
+.ben b{display:block;color:var(--ink);font-size:15px}
+.ben svg{flex:none;width:34px;height:34px}
+.sec{padding:clamp(32px,4vw,56px) 0;position:relative}
+.sec.soft{background:var(--soft)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.shead>a{color:var(--g);font-weight:700;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who a{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.who a:hover{border-color:var(--g);transform:translateY(-2px)}
+.who svg{width:42px;height:42px;margin-bottom:6px}
+.who b{font-family:Sora,Inter,sans-serif;font-size:17px}
+.who span{color:var(--mut);font-size:14px}
+.who em{font-style:normal;color:var(--g);font-weight:700;font-size:14px;margin-top:auto}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cats a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;line-height:1.25}
+.cats a:hover{border-color:var(--g)}
+.cats i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--g3);display:grid;place-items:center;font-style:normal;color:var(--g);font:800 13px Sora,Inter,sans-serif}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#fff;position:relative}
+.card:hover{box-shadow:0 14px 30px rgba(23,61,41,.08)}
+.pic{aspect-ratio:1;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:4px}
+.pic svg{width:54%;height:54%}
+.tag{position:absolute;top:22px;left:22px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;color:var(--g)}
+.brand{font-size:12px;color:var(--mut)}
+.name{font-weight:600;font-size:15px;line-height:1.3;min-height:2.6em}
+.price{font:700 21px Sora,Inter,sans-serif;color:var(--g2);white-space:nowrap}
+.inst{font-size:13px;color:var(--mut);white-space:nowrap}
+.buy{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.qty{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{border:0;background:#fff;width:32px;font-size:18px;color:var(--g)}
+.qty span{width:28px;display:grid;place-items:center;font-weight:600;font-size:15px}
+.buy .btn{flex:1;min-height:42px;padding:0 10px;font-size:14px}
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kit{border-radius:18px;padding:24px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.kit:nth-child(1){background:var(--g2)}.kit:nth-child(2){background:var(--g)}.kit:nth-child(3){background:#41694f}
+.kit p{margin:0;color:#d8e8de;font-size:15px}
+.kit a{margin-top:auto;font-weight:700;text-decoration:underline}
+.quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.quote ul{padding-left:18px;color:var(--mut)}
+.quote li{margin:6px 0}
+form.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
+.f label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.f input,.f textarea,.cep input{font:16px Inter;border:1px solid #cfd9d2;border-radius:10px;padding:12px;width:100%}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{font-size:14px;color:var(--g2);background:var(--g3);border-radius:10px;padding:12px;display:none}
+.out.on{display:block}
+.ship{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px}
+.cep{display:flex;gap:10px}
+.cep input{max-width:200px}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trust div{padding:18px;border-left:3px solid var(--red);background:#fff;border-radius:0 12px 12px 0}
+.trust b{font:700 20px Sora,Inter,sans-serif;display:block;color:var(--g2)}
+.trust span{color:var(--mut);font-size:14px}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--mut)}
+.news{background:var(--g2);color:#fff;border-radius:18px;padding:24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{font:16px Inter;border:0;border-radius:10px;padding:12px;min-width:240px}
+footer{background:var(--g2);color:#cfe3d6;font-size:14px;padding:40px 0 24px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:15px;margin-bottom:10px}
+footer p{margin:0 0 6px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:16px;font-size:12px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:40;box-shadow:-20px 0 40px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .3s,visibility .3s;display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh button{border:0;background:none;font-size:26px;width:44px;height:44px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it b{white-space:nowrap}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.prog{height:8px;background:var(--g3);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--g2);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+.wa{position:fixed;right:18px;bottom:18px;background:#1fae5b;color:#fff;border-radius:999px;padding:0 18px;min-height:52px;display:flex;align-items:center;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.2);font-size:14px;z-index:30}
+.mbar{display:none}
+.note{display:none;position:absolute;right:max(4vw,16px);top:8px;max-width:300px;background:#fff8d6;border:1px solid #ecd77a;color:#5a4a00;font-size:13px;line-height:1.4;padding:8px 12px;border-radius:10px;z-index:4}
+body.notes .note{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.prods,.who,.trust,.ben{grid-template-columns:repeat(2,minmax(0,1fr))}.ben div:nth-child(3){border-left:0}.kits{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.tel{display:none}}
+@media(max-width:760px){.strip span+span{display:none}.hgrid,.quote,.ship{grid-template-columns:1fr}.hrow{flex-wrap:wrap}.logo img{height:46px}.sbox{max-width:none;flex-basis:100%;order:3}.nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.mega{display:none!important}.art{max-height:260px}.wa{display:none}
+.mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.mbar a,.mbar button{border:0;background:none;min-height:56px;font-size:12px;font-weight:600;color:var(--g2);display:grid;place-items:center}
+body{padding-bottom:60px}.note{position:static;margin:0 0 12px;max-width:none}}
+@media(max-width:460px){.who,.trust,.fgrid,.ben,.f .two{grid-template-columns:1fr}.ben div+div{border-left:0;border-top:1px solid var(--line)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qty{display:none}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><span>Layout proposto por Bruno Porto para a nova Home da Cirupar · demonstração</span><label><input type="checkbox" id="tn"> Mostrar notas de conversão</label><a href="https://soubrunoporto.com.br/cirupar/">← Voltar à proposta</a></div></div>
+<div class="strip"><div class="wrap"><span><b>Frete grátis</b> acima de R$ 75 em Curitiba e região</span><span><b>Até 2x sem juros</b> no cartão</span><span><b>Retire grátis</b> na loja em Pinhais</span></div></div>
+
+<header class="head">
+  <div class="wrap hrow">
+    <a class="logo" href="#" aria-label="Cirupar — Produtos para Saúde"><img src="logo-cirupar.png" alt="Cirupar — Produtos para Saúde"></a>
+    <div class="sbox">
+      <form class="search" id="sf"><input id="q" type="search" autocomplete="off" placeholder="Busque por produto, marca ou categoria" aria-label="Buscar produtos"><button type="submit">Buscar</button></form>
+      <div class="sug" id="sug" role="listbox"></div>
+    </div>
+    <div class="acts">
+      <div class="tel">Atendimento<b>(41) 3014-0010</b></div>
+      <button class="cartb" id="ob" aria-label="Abrir carrinho">Carrinho <span class="cnt" id="cnt">0</span></button>
+    </div>
+  </div>
+  <nav class="wrap nav" id="nav" aria-label="Categorias"></nav>
+</header>
+
+<section class="hero">
+  <p class="note">Primeira dobra diz o que a loja vende, para quem e onde. Dois caminhos: comprar agora ou pedir orçamento.</p>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Produtos para saúde, do consultório ao cuidado em casa</h1>
+      <p>Equipamentos médicos, descartáveis, curativos e móveis hospitalares, com entrega rápida em Curitiba e região. Há 37 anos em Pinhais.</p>
+      <div class="bgroup"><a class="btn r" href="#vitrine">Ver mais procurados</a><a class="btn o" href="#orcamento">Orçamento para clínicas e empresas</a></div>
+      <div class="chips" aria-label="Atalhos">
+        <a href="https://www.cirupar.com.br/aparelhos-de-pressao/">Aparelhos de pressão</a><a href="https://www.cirupar.com.br/oximetros/">Oxímetros</a><a href="https://www.cirupar.com.br/diabetes/">Diabetes</a><a href="https://www.cirupar.com.br/saude-em-casa-home-care/">Home care</a><a href="https://www.cirupar.com.br/luvas/">Luvas</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f553f"/><stop offset="1" stop-color="#173d29"/></linearGradient></defs>
+        <circle cx="270" cy="200" r="170" fill="#dcebe1"/>
+        <ellipse cx="260" cy="354" rx="200" ry="18" fill="#173d29" opacity=".13"/>
+        <rect x="64" y="196" width="176" height="156" rx="12" fill="#fff" stroke="#c7d8cd" stroke-width="3"/>
+        <rect x="64" y="196" width="176" height="40" rx="12" fill="#eef5f0"/>
+        <rect x="138" y="252" width="30" height="80" rx="4" fill="#d91a1a"/><rect x="113" y="277" width="80" height="30" rx="4" fill="#d91a1a"/>
+        <rect x="226" y="118" width="172" height="232" rx="24" fill="url(#g1)"/>
+        <rect x="248" y="144" width="128" height="94" rx="12" fill="#cfe6d7"/>
+        <text x="312" y="206" text-anchor="middle" font-family="Sora,Inter" font-weight="700" font-size="40" fill="#173d29">12/8</text>
+        <circle cx="286" cy="292" r="18" fill="#fff" opacity=".9"/><circle cx="338" cy="292" r="18" fill="#d91a1a"/>
+        <path d="M398 232 C470 232 470 334 428 352" stroke="#2f553f" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g transform="rotate(14 405 120)"><rect x="360" y="58" width="90" height="122" rx="40" fill="#fff" stroke="#c7d8cd" stroke-width="3"/><rect x="378" y="88" width="54" height="40" rx="8" fill="#173d29"/><text x="405" y="116" text-anchor="middle" font-family="Sora,Inter" font-weight="700" font-size="20" fill="#8fe0ae">98%</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="ben">
+    <div><svg viewBox="0 0 34 34"><rect x="3" y="11" width="18" height="13" rx="2" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><path d="M21 15h6l4 5v4H21z" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><circle cx="10" cy="26" r="3" fill="#d91a1a"/><circle cx="26" cy="26" r="3" fill="#d91a1a"/></svg><span><b>Frete grátis</b>acima de R$ 75 na região</span></div>
+    <div><svg viewBox="0 0 34 34"><rect x="4" y="8" width="26" height="18" rx="3" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><path d="M4 14h26" stroke="#2f553f" stroke-width="3"/></svg><span><b>2x sem juros</b>Pix, boleto ou cartão</span></div>
+    <div><svg viewBox="0 0 34 34"><path d="M5 15L17 6l12 9v13H5z" fill="#e9f1ec" stroke="#2f553f" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="19" width="6" height="9" fill="#d91a1a"/></svg><span><b>Retire na loja</b>Av. Maringá, 1228 · Pinhais</span></div>
+    <div><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><path d="M11 17l4 4 8-8" stroke="#d91a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span><b>37 anos</b>de mercado em saúde</span></div>
+  </div>
+</div>
+
+<section class="sec">
+  <p class="note">Compra por perfil: cada público entra pelo seu problema, não por 23 categorias soltas.</p>
+  <div class="wrap">
+    <div class="shead"><h2>Compre pelo que você precisa</h2></div>
+    <div class="who" id="who"></div>
+  </div>
+</section>
+
+<section class="sec soft">
+  <p class="note">Categorias reais da loja, numa grade única, sem repetir o menu.</p>
+  <div class="wrap">
+    <div class="shead"><h2>Categorias</h2><a href="https://www.cirupar.com.br/marcas/">Comprar por marca →</a></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec" id="vitrine">
+  <p class="note">Vitrine com abas por público, botão único “Adicionar” e quantidade: menos cliques até o carrinho. Sem selo “0% OFF”.</p>
+  <div class="wrap">
+    <div class="shead"><h2>Mais procurados</h2><a href="https://www.cirupar.com.br/produtos/">Ver todos os produtos →</a></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="prods" id="prods"></div>
+    <p class="inst" style="margin-top:14px;white-space:normal">Produtos e preços da loja atual em 02/12/2026, usados como exemplo.</p>
+  </div>
+</section>
+
+<section class="sec soft">
+  <p class="note">Kits geram ticket maior e recompra; levam ao orçamento, onde a venda B2B acontece.</p>
+  <div class="wrap">
+    <div class="shead"><h2>Soluções completas</h2></div>
+    <div class="kits">
+      <div class="kit"><h3>Montagem de consultório</h3><p>Maca, mesa auxiliar, foco de luz, aparelho de pressão e descartáveis numa só compra.</p><a href="#orcamento">Pedir orçamento</a></div>
+      <div class="kit"><h3>Primeiros socorros para empresas</h3><p>Itens de resgate e salvamento e reposição de material de consumo.</p><a href="#orcamento">Pedir orçamento</a></div>
+      <div class="kit"><h3>Cuidado em casa</h3><p>Cama hospitalar, cadeira, oxigenoterapia e acessibilidade para quem cuida de alguém.</p><a href="https://www.cirupar.com.br/saude-em-casa-home-care/">Ver produtos</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="orcamento">
+  <p class="note">Formulário curto que vira mensagem pronta no WhatsApp: o vendedor recebe a lista já organizada.</p>
+  <div class="wrap quote">
+    <div>
+      <h2>Orçamento para clínicas e empresas</h2>
+      <p style="color:var(--mut);font-size:17px">Mande a sua lista de materiais. A equipe da Cirupar responde pelo WhatsApp com preço e prazo de entrega.</p>
+      <ul><li>Clínicas, consultórios e laboratórios</li><li>Empresas, academias e escolas</li><li>Compra recorrente com entrega programada</li><li>Retirada na loja ou entrega em Curitiba e região</li></ul>
+    </div>
+    <form class="f" id="qf">
+      <div class="two"><label>Seu nome<input id="fn" required></label><label>Empresa ou clínica<input id="fe"></label></div>
+      <label>Lista de produtos e quantidades<textarea id="fl" rows="4" required placeholder="Ex.: 10 caixas de luva M, 5 pacotes de gaze, 1 oxímetro"></textarea></label>
+      <button class="btn r" type="submit">Gerar pedido de orçamento</button>
+      <div class="out" id="qo"></div>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="note">Frete visível antes do carrinho tira a principal dúvida de quem compra de fora da região.</p>
+  <div class="wrap ship">
+    <div><h2>Quanto custa para receber?</h2><p style="color:var(--mut);margin:8px 0 0">Digite o seu CEP. Curitiba e região têm frete grátis acima de R$ 75; para o resto do Brasil o valor aparece no carrinho.</p></div>
+    <div><form class="cep" id="cf"><input id="ci" inputmode="numeric" maxlength="9" placeholder="00000-000" aria-label="CEP"><button class="btn g" type="submit">Consultar</button></form><div class="out" id="co" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap trust">
+    <div><b>37 anos</b><span>no mercado de produtos para saúde</span></div>
+    <div><b>Loja física</b><span>Av. Maringá, 1228 · Emiliano Perneta · Pinhais (PR)</span></div>
+    <div><b>Atendimento humano</b><span>(41) 3014-0010 · telefone e WhatsApp</span></div>
+    <div><b>Assistência técnica</b><span>manutenção de equipamentos: fale com a equipe</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="shead"><h2>Dúvidas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Como funciona o frete grátis?</summary><p>Compras acima de R$ 75 têm frete grátis em Curitiba e região. Para outras cidades o envio é calculado no carrinho.</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>Pix e boleto à vista, ou cartão em até 2x sem juros.</p></details>
+      <details><summary>Posso retirar na loja?</summary><p>Sim. A retirada na loja da Av. Maringá, 1228, em Pinhais, é gratuita.</p></details>
+      <details><summary>Vocês atendem clínicas e empresas?</summary><p>Sim. Use o formulário de orçamento ou o WhatsApp (41) 3014-0010.</p></details>
+      <details><summary>Fazem manutenção de equipamentos?</summary><p>Sim. Fale com a equipe para avaliar o equipamento.</p></details>
+    </div>
+    <div class="news" style="margin-top:32px"><div><h3 style="font-size:20px">Receba ofertas e novidades</h3><p style="margin:6px 0 0;color:#cfe3d6">Promoções e reposição de material de consumo no seu e-mail.</p></div><form id="nf"><input type="email" required placeholder="Seu e-mail" aria-label="E-mail"><button class="btn r" type="submit">Quero receber</button></form></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><img src="logo-cirupar-branco.png" alt="Cirupar" style="height:64px"><p style="margin-top:12px">Produtos para saúde: equipamentos médicos, instrumentais, móveis hospitalares, descartáveis e home care.</p></div>
+    <div><h3>Atendimento</h3><p>(41) 3014-0010</p><p>lojavirtual@cirupar.com.br</p><p>Av. Maringá, 1228 · Pinhais (PR)</p></div>
+    <div><h3>Departamentos</h3><p>Equipamentos médicos</p><p>Instrumentais cirúrgicos</p><p>Móveis hospitalares</p><p>Resgate e salvamento</p></div>
+    <div><h3>Institucional</h3><p>Sobre a Cirupar</p><p>Assistência técnica</p><p>Trocas e devoluções</p><p>Instagram · Facebook</p></div>
+  </div>
+  <div class="wrap copy">Layout proposto por Bruno Porto · soubrunoporto.com.br · Plataforma Nuvemshop</div>
+</footer>
+
+<aside class="drawer" id="dr" aria-label="Carrinho">
+  <div class="dh"><h3>Seu carrinho</h3><button id="cb" aria-label="Fechar">×</button></div>
+  <div class="items" id="its"></div>
+  <div class="df"><div id="fm" style="font-size:14px"></div><div class="prog"><i id="pg"></i></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>Subtotal</span><span id="st">R$ 0,00</span></div><a class="btn r" href="#">Finalizar compra</a></div>
+</aside>
+<div class="toast" id="to"></div>
+<a class="wa" href="https://wa.me/554130140010">WhatsApp</a>
+<nav class="mbar" aria-label="Atalhos"><a href="#">Início</a><a href="#vitrine">Produtos</a><a href="https://wa.me/554130140010">WhatsApp</a><button id="mb">Carrinho</button></nav>
+
+<script>
+{
+const S='https://www.cirupar.com.br/';
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const menu=[['Equipamentos médicos','equipamentos-medicos/',['Aparelho de Pressão','Aspiradores Cirúrgicos','Autoclave','Balança','Desfibrilador','Detector Fetal','Eletrocardiógrafo','Estetoscópios','Inalador e Nebulizador','Medidor de Glicose','Otoscópios','Oxímetro','Plicômetro/Adipômetro','Termômetros','Umidificador']],
+['Instrumentais cirúrgicos','instrumentais-cirurgicos/',['Afastadores','Bandejas','Cortador de Anel','Estojos','Laringoscópio','Martelos','Pinças','Tesouras']],
+['Móveis hospitalares','moveis-hospitalares/',['Armário Vitrine','Banco Giratório','Biombo Hospitalar','Cadeira para Coleta','Cama Hospitalar','Carro de Emergência','Carro de Curativo','Divã Clínico','Escada Auxiliar','Macas','Mesa Auxiliar','Mesa Ginecológica','Negatoscópio','Poltrona','Suporte para Soro']],
+['Material de consumo','material-de-consumo/',null],['Home care','saude-em-casa-home-care/',null],['Resgate e salvamento','resgate-e-salvamento/',null],['Uso pessoal','uso-pessoal/',null],['Assistência técnica','contato/',null]];
+document.getElementById('nav').innerHTML=menu.map(m=>`<div><a href="${S}${m[1]}">${m[0]}</a>${m[2]?`<div class="mega">${m[2].map(s=>`<a href="${S}${m[1]}">${s}</a>`).join('')}</div>`:''}</div>`).join('');
+const ic={clin:'<rect x="7" y="11" width="28" height="24" rx="4" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><path d="M21 16v14M14 23h14" stroke="#d91a1a" stroke-width="3" stroke-linecap="round"/>',home:'<path d="M6 20L21 8l15 12v15H6z" fill="#e9f1ec" stroke="#2f553f" stroke-width="2" stroke-linejoin="round"/><path d="M21 31c-5-3-7-6-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 3-2 6-7 9z" fill="#d91a1a"/>',pro:'<circle cx="15" cy="10" r="4" fill="none" stroke="#2f553f" stroke-width="2"/><path d="M15 14v8a8 8 0 0 0 16 0v-4" fill="none" stroke="#2f553f" stroke-width="2"/><circle cx="31" cy="15" r="3.5" fill="#d91a1a"/>',emp:'<rect x="6" y="14" width="30" height="20" rx="3" fill="#e9f1ec" stroke="#2f553f" stroke-width="2"/><path d="M16 14V10h10v4" fill="none" stroke="#2f553f" stroke-width="2"/><path d="M21 19v10M16 24h10" stroke="#d91a1a" stroke-width="3" stroke-linecap="round"/>'};
+const who=[['clin','Clínicas e consultórios','Equipamentos, instrumentais, móveis e descartáveis','moveis-hospitalares/'],['home','Saúde em casa','Home care, oxigenoterapia, acessibilidade e curativos','saude-em-casa-home-care/'],['pro','Profissionais de saúde','Avaliação física, diabetes, pressão e oxímetros','avaliacao-fisica/'],['emp','Empresas e resgate','Resgate e salvamento, primeiros socorros e EPIs','resgate-e-salvamento/']];
+document.getElementById('who').innerHTML=who.map(w=>`<a href="${S}${w[3]}"><svg viewBox="0 0 42 42">${ic[w[0]]}</svg><b>${w[1]}</b><span>${w[2]}</span><em>Ver produtos →</em></a>`).join('');
+const cats=[['Aparelhos de pressão','aparelhos-de-pressao/'],['Oxímetros','oximetros/'],['Diabetes','diabetes/'],['Oxigenoterapia','oxigenioterapia/'],['Acessibilidade','acessibilidade-ortopedicos/'],['Meias de compressão','meias/'],['Descartáveis','descartaveis/'],['Luvas','luvas/'],['Máscaras','mascaras/'],['Curativos','curativos/'],['Saneantes','saneantes/'],['Avaliação física','avaliacao-fisica/'],['Acessórios e reposição','pecas-de-reposicao/'],['Material de consumo','material-de-consumo/'],['Equipamentos médicos','equipamentos-medicos/'],['Instrumentais cirúrgicos','instrumentais-cirurgicos/'],['Móveis hospitalares','moveis-hospitalares/'],['Promoção','afk1-promocao/'],['Marcas','marcas/']];
+document.getElementById('cats').innerHTML=cats.map(c=>`<a href="${S}${c[1]}"><i>${c[0][0]}</i>${c[0]}</a>`).join('');
+const P=[['Gaslive','Oxímetro portátil SP20 GS-Plus Pro',1218.60,['pro','home']],['Welmy','Balança antropométrica eletrônica W200A/50',2149.10,['clin','pro']],['Missouri','Aparelho de pressão adulto nylon metal',168.05,['pro','home','clin']],['Nevoni','Nebulizador Inalex Mini',110.35,['home']],['Cescorf','Adipômetro clínico tradicional',542.95,['pro']],['Bioland','Medidor de glicose G-425-3',29.90,['home','pro']],['BD','Seringa Plastipak · kit com 20 unidades',11.40,['clin']],['Polymed','Cateter intravenoso 22G',1.30,['clin']]];
+const tabs=[['all','Mais procurados'],['clin','Clínicas'],['home','Saúde em casa'],['pro','Profissionais']];
+let tab='all';const qty=P.map(()=>1);const cart={};
+const pic='<svg viewBox="0 0 60 60"><rect x="12" y="8" width="36" height="44" rx="10" fill="#fff" stroke="#c7d8cd" stroke-width="2"/><rect x="18" y="16" width="24" height="16" rx="4" fill="#2f553f"/><circle cx="30" cy="42" r="4" fill="#d91a1a"/></svg>';
+const tb=document.getElementById('tabs');
+const drawTabs=()=>{tb.innerHTML=tabs.map(t=>`<button role="tab" aria-selected="${t[0]==tab}" data-t="${t[0]}">${t[1]}</button>`).join('')};
+const pr=document.getElementById('prods');
+const drawProds=()=>{pr.innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>tab=='all'||p[3].includes(tab)).map(([p,i])=>`<div class="card">${i<2?'<span class="tag">Mais vendido</span>':''}<div class="pic">${pic}</div><span class="brand">${p[0]}</span><span class="name">${p[1]}</span><span class="price">${brl(p[2])}</span><span class="inst">${p[2]>=60?'2x de '+brl(Math.ceil(p[2]*50)/100)+' sem juros':'à vista no Pix ou boleto'}</span><div class="buy"><div class="qty"><button data-m="${i}" aria-label="Menos">−</button><span>${qty[i]}</span><button data-p="${i}" aria-label="Mais">+</button></div><button class="btn g" data-a="${i}">Adicionar</button></div></div>`).join('')};
+tb.addEventListener('click',e=>{const t=e.target.dataset.t;if(t){tab=t;drawTabs();drawProds()}});
+const dr=document.getElementById('dr'),to=document.getElementById('to');
+const toast=m=>{to.textContent=m;to.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>to.classList.remove('on'),1800)};
+const drawCart=()=>{const ks=Object.keys(cart);let sub=0,n=0;document.getElementById('its').innerHTML=ks.length?ks.map(k=>{const p=P[k],q=cart[k];sub+=p[2]*q;n+=q;return `<div class="it"><span>${q}× ${p[1]}</span><b>${brl(p[2]*q)}</b></div>`}).join(''):'<p style="color:var(--mut)">Seu carrinho está vazio.</p>';
+document.getElementById('cnt').textContent=n;document.getElementById('st').textContent=brl(sub);
+const f=75,falta=f-sub;document.getElementById('fm').innerHTML=sub==0?'Frete grátis acima de R$ 75 em Curitiba e região.':falta>0?`Faltam <b>${brl(falta)}</b> para o frete grátis em Curitiba e região.`:'<b>Você ganhou frete grátis</b> em Curitiba e região.';document.getElementById('pg').style.width=Math.min(100,sub/f*100)+'%'};
+pr.addEventListener('click',e=>{const d=e.target.dataset;if(d.p){qty[d.p]++;drawProds()}if(d.m&&qty[d.m]>1){qty[d.m]--;drawProds()}if(d.a){cart[d.a]=(cart[d.a]||0)+qty[d.a];drawCart();toast('Adicionado ao carrinho');dr.classList.add('on')}});
+const open=()=>dr.classList.add('on');document.getElementById('ob').onclick=open;document.getElementById('mb').onclick=open;document.getElementById('cb').onclick=()=>dr.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key=='Escape')dr.classList.remove('on')});
+const q=document.getElementById('q'),sug=document.getElementById('sug');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+q.addEventListener('input',()=>{const v=norm(q.value.trim());if(v.length<2){sug.classList.remove('on');return}
+const r=[...P.filter(p=>norm(p[1]+' '+p[0]).includes(v)).map(p=>[p[1],brl(p[2])]),...cats.filter(c=>norm(c[0]).includes(v)).map(c=>[c[0],'categoria'])].slice(0,6);
+sug.innerHTML=r.length?r.map(x=>`<a href="#vitrine">${x[0].replace(/</g,'&lt;')}<small>${x[1]}</small></a>`).join(''):'<a href="#orcamento">Não achou? Peça um orçamento<small>WhatsApp</small></a>';sug.classList.add('on')});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))sug.classList.remove('on')});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();location.hash='vitrine'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value,em=document.getElementById('fe').value,l=document.getElementById('fl').value;
+const msg=`Olá, Cirupar! Sou ${n}${em?' da '+em:''}. Gostaria de um orçamento:\n${l}`;const o=document.getElementById('qo');
+o.innerHTML=`Pedido pronto. <a class="btn r" style="margin-top:10px;min-height:42px" href="https://wa.me/554130140010?text=${encodeURIComponent(msg)}">Enviar pelo WhatsApp</a><br><small>Nesta demonstração nada é enviado sem o seu clique.</small>`;o.classList.add('on')});
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const c=document.getElementById('ci').value.replace(/\D/g,''),o=document.getElementById('co');
+o.textContent=c.length!=8?'Digite um CEP com 8 números.':(+c.slice(0,2)>=80&&+c.slice(0,2)<=83)?'Seu CEP está na região de Curitiba: frete grátis em compras acima de R$ 75.':'Enviamos para todo o Brasil. O valor do frete aparece no carrinho.';o.classList.add('on')});
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();toast('Cadastro feito (demonstração)')});
+document.getElementById('tn').addEventListener('change',e=>document.body.classList.toggle('notes',e.target.checked));
+drawTabs();drawProds();drawCart();
+}
+</script>
+</body>
+</html>
