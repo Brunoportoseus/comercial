@@ -1,25 +1,182 @@
 {
   "_fonte": "Anúncios Chaves na Mão coletados em 10/12/2026 (Pilarzinho, até ~1 km). Idades/estados dos comparáveis estimados pelos anúncios; 'novo' quando o anúncio diz novo/recém-construído.",
   "avaliado": {
-    "descricao": "Sobrado triplex em condomínio, unidade 1 (ponta), Rua Alexandre Von Humboldt, 354 - Pilarzinho, Curitiba",
-    "tipo": "sobrado", "area": 147.04, "padrao": "normal", "idade": 14, "estado": "c", "vagas": 2
+    "descricao": "Sobrado triplex, unidade 1 (ponta, quintal maior), Cond. na Rua Alexandre Von Humboldt, 354 - Pilarzinho",
+    "tipo": "sobrado",
+    "area": 147.04,
+    "padrao": "normal",
+    "idade": 14,
+    "estado": "c",
+    "vagas": 2
   },
-  "parametros": {"fator_oferta": 0.90, "valor_vaga": 40000, "margem_anuncio": 0.06},
+  "parametros": {
+    "fator_oferta": 0.9,
+    "valor_vaga": 40000,
+    "margem_anuncio": 0.06
+  },
   "comparaveis": [
-    {"id": "C01", "fonte": "chavesnamao 46602457 Antenor Guimarães", "preco": 830000, "area": 111, "padrao": "normal", "idade": 12, "estado": "c", "vagas": 2},
-    {"id": "C02", "fonte": "chavesnamao 49104728 Pilar TownHouse (novo)", "preco": 950000, "area": 134, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C03", "fonte": "chavesnamao 35432727 triplex cond. novo", "preco": 929000, "area": 110, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C04", "fonte": "chavesnamao 39295739 sobrado cond. 3 suítes", "preco": 1330000, "area": 166, "padrao": "alto", "idade": 3, "estado": "b", "vagas": 2},
-    {"id": "C05", "fonte": "chavesnamao 29385933 triplex cond. fechado", "preco": 999000, "area": 142, "padrao": "normal", "idade": 10, "estado": "c", "vagas": 3},
-    {"id": "C06", "fonte": "chavesnamao 40763743 Brochado da Rocha 870", "preco": 965000, "area": 151, "padrao": "normal", "idade": 5, "estado": "b", "vagas": 2},
-    {"id": "C07", "fonte": "chavesnamao 46023473 São Salvador 641 (novo)", "preco": 920000, "area": 165, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C08", "fonte": "chavesnamao 34006792 sobrado cond. (2025)", "preco": 625000, "area": 148, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C09", "fonte": "chavesnamao 49147908 sobrado novo", "preco": 780000, "area": 145, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C10", "fonte": "chavesnamao 38857794 triplex novo", "preco": 650000, "area": 138, "padrao": "normal", "idade": 1, "estado": "a", "vagas": 2},
-    {"id": "C11", "fonte": "chavesnamao 27133029 sobrado cond. 4q", "preco": 1350000, "area": 169, "padrao": "normal", "idade": 8, "estado": "b", "vagas": 2},
-    {"id": "C12", "fonte": "chavesnamao 45257578 Villagio Bella Vista", "preco": 890000, "area": 195, "padrao": "normal", "idade": 10, "estado": "c", "vagas": 3},
-    {"id": "C13", "fonte": "chavesnamao 44831821 Ignácio Gbur", "preco": 1100000, "area": 183, "padrao": "normal", "idade": 8, "estado": "c", "vagas": 3},
-    {"id": "C14", "fonte": "chavesnamao 32423296 Pedro Racoski 258 (rua, 196,6 m² constr.)", "preco": 1149000, "area": 196.61, "padrao": "normal", "idade": 25, "estado": "c", "vagas": 4},
-    {"id": "C15", "fonte": "chavesnamao 48512851 triplex cond. 199 m²", "preco": 1651250, "area": 199, "padrao": "normal", "idade": 8, "estado": "b", "vagas": 4}
+    {
+      "id": "C01",
+      "fonte": "chavesnamao 46602457 Antenor Guimarães",
+      "preco": 830000,
+      "area": 111,
+      "padrao": "normal",
+      "idade": 12,
+      "estado": "c",
+      "vagas": 2
+    },
+    {
+      "id": "C02",
+      "fonte": "chavesnamao 49104728 Pilar TownHouse (novo)",
+      "preco": 950000,
+      "area": 134,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C03",
+      "fonte": "chavesnamao 35432727 triplex cond. novo",
+      "preco": 929000,
+      "area": 110,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C04",
+      "fonte": "chavesnamao 39295739 sobrado cond. 3 suítes",
+      "preco": 1330000,
+      "area": 166,
+      "padrao": "alto",
+      "idade": 3,
+      "estado": "b",
+      "vagas": 2
+    },
+    {
+      "id": "C05",
+      "fonte": "chavesnamao 29385933 triplex cond. fechado",
+      "preco": 999000,
+      "area": 142,
+      "padrao": "normal",
+      "idade": 10,
+      "estado": "c",
+      "vagas": 3
+    },
+    {
+      "id": "C06",
+      "fonte": "chavesnamao 40763743 Brochado da Rocha 870",
+      "preco": 965000,
+      "area": 151,
+      "padrao": "normal",
+      "idade": 5,
+      "estado": "b",
+      "vagas": 2
+    },
+    {
+      "id": "C07",
+      "fonte": "chavesnamao 46023473 São Salvador 641 (novo)",
+      "preco": 920000,
+      "area": 165,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C08",
+      "fonte": "chavesnamao 34006792 sobrado cond. (2025)",
+      "preco": 625000,
+      "area": 148,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C09",
+      "fonte": "chavesnamao 49147908 sobrado novo",
+      "preco": 780000,
+      "area": 145,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C10",
+      "fonte": "chavesnamao 38857794 triplex novo",
+      "preco": 650000,
+      "area": 138,
+      "padrao": "normal",
+      "idade": 1,
+      "estado": "a",
+      "vagas": 2
+    },
+    {
+      "id": "C11",
+      "fonte": "chavesnamao 27133029 sobrado cond. 4q",
+      "preco": 1350000,
+      "area": 169,
+      "padrao": "normal",
+      "idade": 8,
+      "estado": "b",
+      "vagas": 2
+    },
+    {
+      "id": "C12",
+      "fonte": "chavesnamao 45257578 Villagio Bella Vista",
+      "preco": 890000,
+      "area": 195,
+      "padrao": "normal",
+      "idade": 10,
+      "estado": "c",
+      "vagas": 3
+    },
+    {
+      "id": "C13",
+      "fonte": "chavesnamao 44831821 Ignácio Gbur",
+      "preco": 1100000,
+      "area": 183,
+      "padrao": "normal",
+      "idade": 8,
+      "estado": "c",
+      "vagas": 3
+    },
+    {
+      "id": "C14",
+      "fonte": "chavesnamao 32423296 Pedro Racoski 258 (rua, 196,6 m² constr.)",
+      "preco": 1149000,
+      "area": 196.61,
+      "padrao": "normal",
+      "idade": 25,
+      "estado": "c",
+      "vagas": 4
+    },
+    {
+      "id": "C15",
+      "fonte": "chavesnamao 48512851 triplex cond. 199 m²",
+      "preco": 1651250,
+      "area": 199,
+      "padrao": "normal",
+      "idade": 8,
+      "estado": "b",
+      "vagas": 4
+    },
+    {
+      "id": "C16",
+      "fonte": "chavesnamao 47942674 MESMO CONDOMÍNIO, casa 13 (interior reformado)",
+      "preco": 1050000,
+      "area": 147.04,
+      "padrao": "normal",
+      "idade": 14,
+      "estado": "b",
+      "vagas": 2,
+      "fatores_manuais": {
+        "quintal_maior_avaliado": 1.04
+      }
+    }
   ]
 }
