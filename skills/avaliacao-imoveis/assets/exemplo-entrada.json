@@ -1,0 +1,28 @@
+{
+  "_comentario": "Exemplo FICTÍCIO só para mostrar o formato. Não use estes números como referência de mercado.",
+  "avaliado": {
+    "descricao": "Apartamento 3 quartos (1 suíte), bairro exemplo",
+    "tipo": "apartamento",
+    "area": 82,
+    "padrao": "normal",
+    "idade": 12,
+    "estado": "c",
+    "vagas": 1,
+    "andar": 6
+  },
+  "parametros": {
+    "fator_oferta": 0.90,
+    "valor_vaga": 45000,
+    "pct_por_andar": 0.005,
+    "margem_anuncio": 0.07
+  },
+  "comparaveis": [
+    {"id": "C1", "fonte": "anúncio portal A", "natureza": "oferta", "preco": 640000, "area": 80, "padrao": "normal", "idade": 10, "estado": "c", "vagas": 1, "andar": 4},
+    {"id": "C2", "fonte": "anúncio portal B", "natureza": "oferta", "preco": 720000, "area": 90, "padrao": "normal", "idade": 8, "estado": "b", "vagas": 2, "andar": 9},
+    {"id": "C3", "fonte": "venda conhecida", "natureza": "venda", "preco": 560000, "area": 78, "padrao": "normal", "idade": 15, "estado": "c", "vagas": 1, "andar": 3},
+    {"id": "C4", "fonte": "anúncio imobiliária X", "natureza": "oferta", "preco": 590000, "area": 75, "padrao": "normal", "idade": 18, "estado": "d", "vagas": 1, "andar": 7, "fator_localizacao": 1.05},
+    {"id": "C5", "fonte": "anúncio portal A", "natureza": "oferta", "preco": 830000, "area": 88, "padrao": "alto", "idade": 5, "estado": "b", "vagas": 2, "andar": 12},
+    {"id": "C6", "fonte": "anúncio portal C", "natureza": "oferta", "preco": 610000, "area": 84, "padrao": "normal", "idade": 20, "estado": "e", "vagas": 1, "andar": 2, "fatores_manuais": {"mobilia_inclusa": 0.97}},
+    {"id": "C7", "fonte": "anúncio portal B", "natureza": "oferta", "preco": 1150000, "area": 85, "padrao": "normal", "idade": 10, "estado": "c", "vagas": 1, "andar": 5}
+  ]
+}
