@@ -10,9 +10,10 @@
 
 | | |
 |---|---|
-| Valor de mercado estimado | **R$ 850.000** |
-| Faixa provável de fechamento | R$ 800.000 a R$ 900.000 |
-| Preço de anúncio sugerido | **R$ 899.000** |
+| Valor de mercado estimado (só o imóvel) | **R$ 850.000** |
+| Móveis e eletrodomésticos (estimativa de mercado, usados) | R$ 20.000 a R$ 40.000 |
+| Faixa provável de fechamento com tudo incluso | R$ 850.000 a R$ 900.000 |
+| Preço de anúncio sugerido com tudo incluso | **R$ 929.000** |
 | Base | 15 sobrados à venda no Pilarzinho, a até 1 km, analisados em dezembro de 2026 |
 
 O que sustenta o preço: condomínio fechado e pequeno, unidade de ponta com quintal privativo amplo, terraço e 2 vagas. O que segura o preço: a construção tem cerca de 14 anos e concorre com muitos sobrados novos no bairro, na faixa de R$ 650 mil a R$ 1 milhão. Muros e fachada também pedem manutenção.
@@ -55,12 +56,18 @@ Os preços de anúncio foram considerados com desconto médio de negociação de
 
 O preço pedido hoje, **R$ 1.050.000** (cerca de R$ 7.140/m²), está uns 20% acima do valor de mercado estimado. Ele fica no nível de sobrados novos ou maiores do bairro. O anúncio já está no ar há cerca de 50 dias, o que costuma confirmar que o preço está alto.
 
-Recomendação: anunciar a **R$ 899.000**, com espaço para fechar entre R$ 850 mil e R$ 870 mil. Se o proprietário preferir começar mais alto, o teto razoável é R$ 949.000. Nesse caso, revisar o preço em 45 dias se houver poucas visitas.
+O imóvel será vendido com todos os móveis e eletrodomésticos. Isso ajuda a vender, sobretudo para quem quer mudar logo ou comprar para alugar. Mas o comprador paga pelos móveis bem menos do que eles custaram: em geral de 20% a 40% do valor de reposição. Os planejados, feitos sob medida para a casa, retêm mais valor que os soltos e os eletrodomésticos. Alguns comparáveis também deixam armários, então parte desse valor já está no cálculo.
+
+Recomendação: anunciar a **R$ 929.000 com tudo incluso**, com espaço para fechar entre R$ 870 mil e R$ 900 mil. Se o proprietário preferir começar mais alto, o teto razoável é R$ 969.000. Nesse caso, revisar o preço em 45 dias se houver poucas visitas.
+
+Dois cuidados com a venda mobiliada:
+- O financiamento bancário cobre só o imóvel, pelo valor da avaliação do banco. A parte dos móveis o comprador paga com recursos próprios.
+- No contrato, liste os móveis e eletrodomésticos que ficam, num anexo com um valor realista, para evitar discussão na entrega das chaves. O valor atribuído aos móveis deve ser o real: inflá-lo para reduzir ITBI ou o valor declarado do imóvel traz risco fiscal para as duas partes.
 
 Para vender mais rápido e mais perto do teto da faixa:
 1. Fazer a pintura externa (muros e platibanda) e limpar o policarbonato. O custo é baixo perto do efeito na primeira impressão.
 2. Fazer fotos do interior com boa luz e mostrar os móveis planejados.
-3. Se os móveis entram na venda, listar quais ficam e tratá-los como um bônus, não como parte do preço do imóvel. Móveis usados raramente são pagos pelo valor que custaram.
+3. Destacar no anúncio "porteira fechada: todos os móveis planejados e eletrodomésticos inclusos", com fotos que mostrem esses itens.
 
 ## 5. Observações
 
